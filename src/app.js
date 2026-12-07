@@ -14,6 +14,7 @@ const entradaSalidaRoutes = require('./routes/entradaSalidaRoutes');
 const pagoRoutes = require('./routes/pagoRoutes');
 const tarifaRoutes = require('./routes/tarifaRoutes');
 const usuarioRoutes = require('./routes/usuarioRoutes');
+const reporteRoutes = require('./routes/reporteRoutes');
 
 const app = express();
 
@@ -34,6 +35,7 @@ app.use('/api/entradas-salidas', entradaSalidaRoutes);
 app.use('/api/pagos', pagoRoutes);
 app.use('/api/tarifas', tarifaRoutes);
 app.use('/api/usuarios', usuarioRoutes);
+app.use('/api/reportes', reporteRoutes);
 
 // Errores 
 app.use('/api', rutaNoEncontrada);

@@ -73,7 +73,6 @@ class EntradaSalidaService {
 
   // Entrada 
 
-  // Para dejarlo más claro por lo que pregunto el compañero creoq que stewart:
   // Reserva de forma atómica un espacio libre del mismo tipo que el vehículo.
   // Con findOneAndUpdate la búsqueda y la ocupación ocurren en un solo paso,
   // por lo que dos carros no pueden quedarse con el mismo espacio.
@@ -85,11 +84,11 @@ class EntradaSalidaService {
     const espacio = await Espacio.findOneAndUpdate(
       filtro,
       { $set: { estado: 'Ocupado', idVehiculo: vehiculo._id } },
-      { sort: { numero: 1 }, new: true }
+      { sort: { numero: 1 }, returnDocument: 'after' }
     );
     if (espacio) return espacio;
 
-    // No se pudo reservar: se explica el motivo
+    // No se pudo reservarse ningún espacio: si el cliente pidió uno específico, se verifica que exista y sea del tipo correcto
     if (pidioEspacio) {
       const pedido = await Espacio.findById(filtro._id);
       if (!pedido) throw new ErrorApp(404, 'El espacio indicado no existe');
@@ -191,7 +190,7 @@ class EntradaSalidaService {
     const cerrado = await EntradaSalida.findOneAndUpdate(
       { _id: ticket._id, estado: 'Activo' },
       { $set: { fechaSalida: salida, estado: 'Finalizado' } },
-      { new: true }
+      { returnDocument: 'after' }
     );
     if (!cerrado) throw new ErrorApp(409, 'El ticket ya fue cerrado');
 
@@ -209,7 +208,6 @@ class EntradaSalidaService {
     };
   }
   // Anulación que permite solo tickets activos 
-
   async anular(id) {
     const ticket = await EntradaSalida.findById(id);
     if (!ticket) return null;

@@ -1,4 +1,5 @@
-// Este es yb controlador generico que implementa CRUD consultas tipo 
+// Este es un controlador generico que implementa CRUD  
+// Los errores se lanzan y los atrapa el middleware de errores (respondiendo a la pregunta de sharon)
 const { ErrorApp } = require('../utils/errorApp');
 
 class BaseController {
@@ -7,7 +8,7 @@ class BaseController {
     this.etiqueta = etiqueta;
   }
 
-  // Convierte ?campo=valor de la URL en un filtro, solo con campos que ya existen
+  // Convierte ?campo=valor de la URL en un filtro, solo con campos que existen en el modelo
   filtroDesdeQuery(query) {
     const permitidos = Object.keys(this.service.Modelo.schema.paths).filter((p) => p !== 'clave' && p !== '__v');
     const filtro = {};
