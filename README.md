@@ -7,7 +7,7 @@ Back-end	Node.js, Express 5, Mongoose 9
 Base de datos	MongoDB (local)
 Middleware	`cors`, `body-parser`, autenticación por token, manejo central de errores
 Front-end	HTML, JavaScript (módulos ES), Bootstrap 5, Bootstrap Icons, Chart.js
-Pruebas del API	Postman
+Pruebas del API Postman durante el desarrollo para comprobar que funcionara todo antes de realizar el frontend
 Requisitos
 Node.js 18 o superior
 MongoDB en ejecución en `localhost:27017`
