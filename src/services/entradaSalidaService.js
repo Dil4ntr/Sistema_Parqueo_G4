@@ -144,17 +144,30 @@ class EntradaSalidaService {
     return tarifa;
   }
 
-  // Cuánto se debe pagar ahora, sin cerrar el ticket
-  async calcularCobro(placa) {
+  // Fecha de salida: ahora, o la indicada a mano (solo Administrador y Supervisor, para correcciones)
+  fechaDeSalida(fechaSalida, ticket, actor) {
+    if (fechaSalida === undefined || fechaSalida === null || fechaSalida === '') return new Date();
+    if (!PERMISOS.GESTION.includes(actor.rol)) {
+      throw new ErrorApp(403, 'Solo un Administrador o Supervisor puede indicar la fecha de salida manualmente');
+    }
+    const manual = new Date(fechaSalida);
+    if (isNaN(manual)) throw new ErrorApp(400, 'La fecha de salida no es válida');
+    if (manual < ticket.fechaEntrada) throw new ErrorApp(400, 'La fecha de salida no puede ser anterior a la de entrada');
+    if (manual > new Date(Date.now() + 60000)) throw new ErrorApp(400, 'La fecha de salida no puede estar en el futuro');
+    return manual;
+  }
+
+  // Cuánto se debe pagar, sin cerrar el ticket (con la hora actual o con la fecha de salida indicada)
+  async calcularCobro(placa, fechaSalida, actor) {
     const vehiculo = await this.vehiculoPorPlaca(placa);
     const ticket = await this.ticketActivoDe(vehiculo);
     const tarifa = await this.tarifaDe(vehiculo);
     const espacio = await Espacio.findById(ticket.idEspacio);
-    const ahora = new Date();
-    const { horas, monto } = calcularMonto(ticket.fechaEntrada, ahora, tarifa.precioHora);
+    const salida = this.fechaDeSalida(fechaSalida, ticket, actor);
+    const { horas, monto } = calcularMonto(ticket.fechaEntrada, salida, tarifa.precioHora);
     return {
       idTicket: ticket._id, placa: vehiculo.placa, tipo: vehiculo.tipo, espacio: espacio ? espacio.numero : null,
-      fechaEntrada: ticket.fechaEntrada, fechaCalculo: ahora, horas, precioHora: tarifa.precioHora, monto
+      fechaEntrada: ticket.fechaEntrada, fechaCalculo: salida, horas, precioHora: tarifa.precioHora, monto
     };
   }
 
@@ -163,18 +176,7 @@ class EntradaSalidaService {
     const ticket = await this.ticketActivoDe(vehiculo);
     const tarifa = await this.tarifaDe(vehiculo);
 
-    // Solo Administrador y Supervisor pueden fijar la hora de salida a mano (correcciones)
-    let salida = new Date();
-    if (fechaSalida !== undefined && fechaSalida !== null && fechaSalida !== '') {
-      if (!PERMISOS.GESTION.includes(actor.rol)) {
-        throw new ErrorApp(403, 'Solo un Administrador o Supervisor puede indicar la fecha de salida manualmente');
-      }
-      const manual = new Date(fechaSalida);
-      if (isNaN(manual)) throw new ErrorApp(400, 'La fecha de salida no es válida');
-      if (manual < ticket.fechaEntrada) throw new ErrorApp(400, 'La fecha de salida no puede ser anterior a la de entrada');
-      if (manual > new Date(Date.now() + 60000)) throw new ErrorApp(400, 'La fecha de salida no puede estar en el futuro');
-      salida = manual;
-    }
+    const salida = this.fechaDeSalida(fechaSalida, ticket, actor);
 
     const { horas, monto } = calcularMonto(ticket.fechaEntrada, salida, tarifa.precioHora);
 

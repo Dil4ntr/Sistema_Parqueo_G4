@@ -1,3 +1,4 @@
+// src/app.js
 require('dotenv').config();
 const path = require('path');
 const express = require('express');
@@ -23,6 +24,12 @@ app.use(cors());
 app.use(bodyParser.json());
 app.use(express.static(path.join(__dirname, '..', 'public')));
 
+// Bootstrap, iconos y Chart.js se instalan con npm y se sirven desde aquí (la página funciona sin internet)
+const modulos = path.join(__dirname, '..', 'node_modules');
+app.use('/vendor/bootstrap', express.static(path.join(modulos, 'bootstrap', 'dist')));
+app.use('/vendor/bootstrap-icons', express.static(path.join(modulos, 'bootstrap-icons', 'font')));
+app.use('/vendor/chart.js', express.static(path.join(modulos, 'chart.js', 'dist')));
+
 // Rutas públicas
 app.get('/api/salud', (req, res) => res.json({ estado: 'ok' }));
 app.use('/api/auth', authRoutes);
@@ -37,7 +44,7 @@ app.use('/api/tarifas', tarifaRoutes);
 app.use('/api/usuarios', usuarioRoutes);
 app.use('/api/reportes', reporteRoutes);
 
-// Errores 
+// Errores (siempre al final)
 app.use('/api', rutaNoEncontrada);
 app.use(manejarErrores);
 

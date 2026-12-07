@@ -1,0 +1,113 @@
+/* public/estilos.css
+   Bootstrap hace casi todo el trabajo. Aquí solo se ajusta la paleta (asfalto, pintura vial,
+   azul de acción) y se estilizan las piezas propias: el tablero de bahías, la placa y el comprobante. */
+
+:root {
+  --asfalto: #1d232b;
+  --asfalto-2: #2a323c;
+  --linea: #f3f4f6;         
+  --pintura: #fffefc;      
+  --libre: #1b7f4b;
+  --ocupado: #b42318;
+
+  --bs-body-bg: #eef0f2;
+  --bs-body-font-size: .95rem;
+  --bs-primary: #8994a1;
+  --bs-primary-rgb: 27, 100, 190;
+  --bs-link-color: #1b64be;
+  --bs-link-color-rgb: 27, 100, 190;
+  --bs-link-hover-color: #0f4a96;
+  --bs-link-hover-color-rgb: 15, 74, 150;
+}
+
+.btn-primary {
+  --bs-btn-bg: #1b64be; --bs-btn-border-color: #1b64be;
+  --bs-btn-hover-bg: #1757ac; --bs-btn-hover-border-color: #1757ac;
+  --bs-btn-active-bg: #0f4a96; --bs-btn-active-border-color: #0f4a96;
+  --bs-btn-disabled-bg: #1b64be; --bs-btn-disabled-border-color: #1b64be;
+}
+.btn-outline-primary {
+  --bs-btn-color: #1b64be; --bs-btn-border-color: #1b64be;
+  --bs-btn-hover-bg: #1b64be; --bs-btn-hover-border-color: #1b64be;
+  --bs-btn-active-bg: #1757ac; --bs-btn-active-border-color: #1757ac;
+  --bs-btn-disabled-color: #1b64be; --bs-btn-disabled-border-color: #1b64be;
+}
+.btn-success { --bs-btn-bg: var(--libre); --bs-btn-border-color: var(--libre); --bs-btn-hover-bg: #16683e; --bs-btn-hover-border-color: #16683e; --bs-btn-active-bg: #125533; --bs-btn-active-border-color: #125533; }
+
+.card { --bs-card-border-color: #d7dce1; box-shadow: none; }
+.card-header { background: #f7f8f9; font-weight: 600; }
+
+/* Barra superior: asfalto con una línea de pintura amarilla  */
+.barra { background: var(--asfalto); border-bottom: 3px solid var(--pintura); }
+.marca { font-weight: 700; letter-spacing: .02em; }
+.marca-p {
+  display: inline-grid; place-items: center; width: 1.65rem; height: 1.65rem; margin-right: .5rem;
+  background: var(--pintura); color: var(--asfalto); font-weight: 800; border-radius: .35rem; line-height: 1;
+}
+.marca-grande { width: 3rem; height: 3rem; font-size: 1.6rem; border-radius: .6rem; }
+.navbar-dark .navbar-nav .nav-link { color: #c3cad2; padding-inline: .8rem; }
+.navbar-dark .navbar-nav .nav-link:hover { color: #fff; }
+.navbar-dark .navbar-nav .nav-link.active { color: #fff; box-shadow: inset 0 -3px 0 var(--pintura); }
+
+/* Pieza propia: la placa  */
+.placa {
+  display: inline-block; font-family: ui-monospace, "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+  font-weight: 700; letter-spacing: .08em; font-size: .85em; color: #20262e; background: #fff;
+  border: 2px solid #20262e; border-radius: .35rem; padding: 0 .45rem; white-space: nowrap;
+}
+.placa-input { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; letter-spacing: .1em; text-transform: uppercase; }
+
+/* Login */
+.login-caja { max-width: 380px; margin: 7vh auto 0; }
+
+/* Tarjetas de datos del tablero */
+.dato { height: 100%; }
+.dato .valor { font-size: 1.9rem; font-weight: 700; line-height: 1.1; }
+.dato .titulo { color: #5b6570; font-size: .85rem; }
+.dato .progress { height: .45rem; }
+
+/* Tablero de bahías (la pieza memorable) */
+.tablero { background: var(--asfalto); border-radius: .9rem; padding: 1.25rem 1.25rem 1.5rem; color: #e8ecf0; }
+.zona + .zona { margin-top: 1.6rem; }
+.zona-cabecera { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: .6rem; color: #b9c1ca; font-size: .9rem; }
+.zona-cabecera strong { color: #fff; font-size: 1.02rem; }
+.bahias { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: .5rem; }
+.bahia {
+  appearance: none; font: inherit; color: inherit; text-align: center; cursor: pointer; min-height: 120px;
+  padding: .55rem .4rem .65rem; background: rgba(255, 255, 255, .04);
+  border: 3px solid var(--linea); border-bottom: 0; border-radius: .2rem .2rem 0 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  transition: background-color .15s;
+}
+.bahia:hover { background: rgba(255, 255, 255, .11); }
+.bahia:focus-visible { outline: 3px solid var(--pintura); outline-offset: 2px; }
+.bahia-numero { font-weight: 700; font-size: 1.05rem; letter-spacing: .04em; }
+.bahia-icono { font-size: 1.7rem; line-height: 1; }
+.bahia-libre { background: rgba(52, 170, 110, .15); }
+.bahia-libre .bahia-icono, .bahia-libre .bahia-pie { color: #7fd8a8; }
+.bahia-ocupada { background: rgba(224, 82, 70, .2); }
+.bahia-ocupada .bahia-icono { color: #ff9f94; }
+.bahia-pie { font-size: .82rem; min-height: 1.5rem; display: flex; flex-direction: column; align-items: center; gap: .1rem; }
+.bahia-pie small { color: #c3cad2; }
+.leyenda { display: flex; gap: 1.25rem; margin-top: 1.1rem; color: #b9c1ca; font-size: .85rem; }
+.leyenda i { margin-right: .35rem; }
+
+/* Tablas  */
+.tabla-datos th { font-weight: 600; font-size: .8rem; color: #5b6570; white-space: nowrap; }
+.tabla-datos td { vertical-align: middle; }
+
+/*Gráficos  */
+.grafico { position: relative; height: 280px; }
+.grafico-corto { height: 220px; }
+
+/*Comprobante (en el modal)  */
+.comprobante { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .9rem; max-width: 340px; margin-inline: auto; }
+.comprobante h3 { font-size: 1.05rem; text-align: center; margin: 0; }
+.comprobante .centro { text-align: center; margin: 0 0 .5rem; }
+.comprobante hr { border-top: 2px dashed #8a949e; opacity: 1; margin: .6rem 0; }
+.comprobante dl { display: grid; grid-template-columns: auto 1fr; gap: .15rem .8rem; margin: 0; }
+.comprobante dt { font-weight: 400; color: #5b6570; }
+.comprobante dd { margin: 0; text-align: right; }
+.comprobante .total { display: flex; justify-content: space-between; font-size: 1.15rem; font-weight: 700; margin: 0; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }

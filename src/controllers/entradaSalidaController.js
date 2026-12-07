@@ -13,7 +13,11 @@ class EntradaSalidaController {
   };
 
   cobro = async (req, res) => {
-    res.json(await service.calcularCobro(req.params.placa));
+    const { fechaSalida } = req.query;
+    if (fechaSalida !== undefined && typeof fechaSalida !== 'string') {
+      throw new ErrorApp(400, 'El parámetro fechaSalida solo puede indicarse una vez');
+    }
+    res.json(await service.calcularCobro(req.params.placa, fechaSalida, req.usuario));
   };
 
   entrada = async (req, res) => {
