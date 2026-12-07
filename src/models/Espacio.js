@@ -1,4 +1,3 @@
-// src/models/Espacio.js
 const mongoose = require('mongoose');
 const { TIPOS_VEHICULO, ESTADOS_ESPACIO } = require('../utils/constantes');
 

@@ -1,30 +1,43 @@
-// src/app.js
 require('dotenv').config();
 const path = require('path');
 const express = require('express');
 const cors = require('cors');
+const bodyParser = require('body-parser');
 const conectarDB = require('./config/db');
-const { Vehiculo, Espacio, EntradaSalida, Pago, Usuario, Tarifa } = require('./models');
+const { autenticar } = require('./middleware/auth');
+const { rutaNoEncontrada, manejarErrores } = require('./middleware/errores');
+
+const authRoutes = require('./routes/authRoutes');
+const vehiculoRoutes = require('./routes/vehiculoRoutes');
+const espacioRoutes = require('./routes/espacioRoutes');
+const entradaSalidaRoutes = require('./routes/entradaSalidaRoutes');
+const pagoRoutes = require('./routes/pagoRoutes');
+const tarifaRoutes = require('./routes/tarifaRoutes');
+const usuarioRoutes = require('./routes/usuarioRoutes');
 
 const app = express();
 
 // Middleware
 app.use(cors());
-app.use(express.json());
+app.use(bodyParser.json());
 app.use(express.static(path.join(__dirname, '..', 'public')));
 
-// Verificación de que el servidor y la base responden (se reemplaza en fases siguientes)
-app.get('/api/salud', async (req, res) => {
-  try {
-    const [vehiculos, espacios, entradasSalidas, pagos, usuarios, tarifas] = await Promise.all([
-      Vehiculo.countDocuments(), Espacio.countDocuments(), EntradaSalida.countDocuments(),
-      Pago.countDocuments(), Usuario.countDocuments(), Tarifa.countDocuments()
-    ]);
-    res.json({ estado: 'ok', documentos: { vehiculos, espacios, entradasSalidas, pagos, usuarios, tarifas } });
-  } catch (err) {
-    res.status(500).json({ error: err.message });
-  }
-});
+// Rutas públicas
+app.get('/api/salud', (req, res) => res.json({ estado: 'ok' }));
+app.use('/api/auth', authRoutes);
+
+// Todo lo demás exige iniciar sesión
+app.use('/api', autenticar);
+app.use('/api/vehiculos', vehiculoRoutes);
+app.use('/api/espacios', espacioRoutes);
+app.use('/api/entradas-salidas', entradaSalidaRoutes);
+app.use('/api/pagos', pagoRoutes);
+app.use('/api/tarifas', tarifaRoutes);
+app.use('/api/usuarios', usuarioRoutes);
+
+// Errores 
+app.use('/api', rutaNoEncontrada);
+app.use(manejarErrores);
 
 const PORT = process.env.PORT || 3000;
 

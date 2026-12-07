@@ -1,4 +1,3 @@
-// src/models/Pago.js
 const mongoose = require('mongoose');
 const { METODOS_PAGO, ESTADOS_PAGO } = require('../utils/constantes');
 

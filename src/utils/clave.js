@@ -1,4 +1,3 @@
-// src/utils/clave.js
 // Guarda las claves con hash (scrypt, incluido en Node) y no en texto plano.
 const crypto = require('crypto');
 

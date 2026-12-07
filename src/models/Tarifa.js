@@ -1,4 +1,3 @@
-// src/models/Tarifa.js
 const mongoose = require('mongoose');
 const { TIPOS_VEHICULO } = require('../utils/constantes');
 

@@ -1,4 +1,3 @@
-// src/models/index.js
 module.exports = {
   Vehiculo: require('./Vehiculo'),
   Espacio: require('./Espacio'),

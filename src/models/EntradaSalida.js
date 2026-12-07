@@ -1,4 +1,3 @@
-// src/models/EntradaSalida.js  (el "ticket" del parqueo)
 const mongoose = require('mongoose');
 const { ESTADOS_TICKET } = require('../utils/constantes');
 

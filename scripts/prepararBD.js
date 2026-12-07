@@ -1,8 +1,8 @@
-// scripts/prepararBD.js
-// Prepara la base SistemaParqueos para el sistema. Es seguro ejecutarlo varias veces.
-//  1. Crea la colección Tarifas (precio por hora según tipo de vehículo)
-//  2. Agrega usuario y clave (con hash) a los Usuarios que aún no tienen
-//  3. Crea los índices definidos en los modelos
+// Compañeros este lo tienen que ejecutar con npm run preparar para crear la colección Tarifas, agregar usuario y clave a los Usuarios 
+// que aún no tienen, y crear los índices de todos los modelos.
+//  Crea la colección Tarifas (precio por hora según tipo de vehículo)
+//  Agrega usuario y clave (con hash) a los Usuarios que aún no tienen
+//  Crea los índices definidos en los modelos
 require('dotenv').config();
 const mongoose = require('mongoose');
 const conectarDB = require('../src/config/db');
@@ -26,7 +26,7 @@ async function main() {
   }
   console.log('Tarifas listas:', await Tarifa.countDocuments());
 
-  // 2. Login simple: usuario = primer nombre en minúsculas, clave inicial = usuario + "123"
+  // Login simple: usuario = primer nombre en minúsculas, clave inicial = usuario + "123"
   const sinLogin = await Usuario.find({ usuario: { $exists: false } }).lean();
   for (const u of sinLogin) {
     const login = quitarTildes(u.nombre.split(' ')[0]).toLowerCase();
@@ -34,7 +34,7 @@ async function main() {
     console.log(`  Usuario ${u._id}: ${login} / ${login}123  (${u.rol})`);
   }
 
-  // 3. Índices
+  // Índices
   for (const M of [Vehiculo, Espacio, EntradaSalida, Pago, Usuario, Tarifa]) {
     await M.createIndexes();
     const indices = await M.collection.indexes();

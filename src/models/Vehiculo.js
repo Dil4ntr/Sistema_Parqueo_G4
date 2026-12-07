@@ -1,12 +1,8 @@
-// src/models/Vehiculo.js
 const mongoose = require('mongoose');
 const { TIPOS_VEHICULO } = require('../utils/constantes');
-
-// Quita guiones y espacios y pasa a mayúsculas: "abc-123" -> "ABC123"
 const limpiarPlaca = (v) => (typeof v === 'string' ? v.replace(/[-\s]/g, '').toUpperCase() : v);
 
 const VehiculoSchema = new mongoose.Schema({
-  // _id numérico: coincide con los documentos que ya existen en la base
   _id: { type: Number, required: true },
   placa: {
     type: String,

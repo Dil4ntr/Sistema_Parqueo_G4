@@ -1,4 +1,3 @@
-// src/models/Usuario.js
 const mongoose = require('mongoose');
 const { ROLES, TURNOS, ESTADOS_USUARIO } = require('../utils/constantes');
 
@@ -36,6 +35,11 @@ const UsuarioSchema = new mongoose.Schema({
   },
   // select: false => nunca se devuelve en las consultas, a menos que se pida
   clave: { type: String, select: false }
-}, { collection: 'Usuarios', versionKey: false });
+}, {
+  collection: 'Usuarios',
+  versionKey: false,
+  // La clave (hash) nunca sale en las respuestas JSON
+  toJSON: { transform: (doc, ret) => { delete ret.clave; return ret; } }
+});
 
 module.exports = mongoose.model('Usuario', UsuarioSchema);
